@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINSEY KNITT INTERNATIONAL | Company Profile</title>
+  <style>
+    :root {
+      --primary-green: #0B6B2B;
+      --deep-green: #06451E;
+      --soft-green: #EAF5EE;
+      --accent-red: #D90000;
+      --text-black: #111111;
+      --text-muted: #5F6368;
+      --background: #FAFAF7;
+      --white: #FFFFFF;
+      --border: #DDE7DF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text-black);
+      background: var(--background);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .top-accent {
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-green) 0%, var(--deep-green) 75%);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary-green);
+      position: relative;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+    }
+
+    .brand-mark::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      position: absolute;
+      top: 6px;
+      right: 6px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.25;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-black);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero {
+      padding: 72px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--soft-green);
+      border: 1px solid var(--border);
+      color: var(--deep-green);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 2.8vw, 2.9rem);
+      line-height: 1.15;
+      color: var(--text-black);
+    }
+
+    p { margin: 0 0 14px; color: var(--text-muted); }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary-green);
+      color: var(--white);
+    }
+
+    .btn-primary:hover { background: var(--deep-green); transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--primary-green);
+      border-color: var(--primary-green);
+    }
+
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary-green);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 10px 24px rgba(6, 69, 30, 0.08);
+    }
+
+    .card-title { margin: 0 0 10px; font-size: 1.1rem; color: var(--text-black); }
+
+    .services {
+      padding: 24px 0 64px;
+    }
+
+    .section-title {
+      margin: 0 0 24px;
+      font-size: 1.55rem;
+      color: var(--text-black);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(6, 69, 30, 0.06);
+    }
+
+    .icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--primary-green);
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .stats {
+      background: var(--deep-green);
+      color: var(--white);
+      padding: 52px 0;
+      margin: 10px 0 58px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+
+    .stat h3 {
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .stat p { margin: 8px 0 0; color: #e5efe8; font-size: 0.95rem; }
+
+    .contact {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 64px;
+    }
+
+    footer {
+      background: var(--deep-green);
+      color: #dcebdd;
+      padding: 28px 0;
+      font-size: 0.92rem;
+    }
+
+    footer strong { color: var(--white); }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding-top: 48px; }
+      .cards, .stat-grid { grid-template-columns: 1fr; }
+      .brand h1 { font-size: 0.9rem; }
+      .nav { padding: 12px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-accent"></div>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <h1>KINSEY KNITT INTERNATIONAL</h1>
+          <small>Garment Manufacturers &amp; Exporters</small>
+        </div>
+      </div>
+      <a class="btn btn-secondary" href="#contact">Operational Enquiry</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Company Profile</span>
+          <h2>KINSEY KNITT INTERNATIONAL</h2>
+          <p>Garment Manufacturers &amp; Exporters</p>
+          <p><strong>Ecommerce Warehouse &amp; Marketplace Operations</strong></p>
+          <p>We support global apparel supply chains through manufacturing, export execution, marketplace account operations, warehouse processing, and reliable dispatch workflows.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#services">Explore Capabilities</a>
+            <a class="btn btn-secondary" href="#contact">Request Company Deck</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <h3 class="card-title">Integrated Operations</h3>
+          <p>From knitting and finishing to inventory control and returns management, our teams align production and fulfillment under one accountable system.</p>
+          <p><strong style="color: var(--primary-green);">Focused on B2B reliability, compliance, and scalable output.</strong></p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" class="services container">
+      <h3 class="section-title">Core Service Portfolio</h3>
+      <div class="cards">
+        <article class="card"><div class="icon">M</div><h4>Garment Manufacturing</h4><p>Bulk production planning, quality controls, and finished-goods readiness for domestic and export orders.</p></article>
+        <article class="card"><div class="icon">E</div><h4>Export Documentation</h4><p>Shipment coordination, compliance documentation, and dispatch scheduling for overseas clients.</p></article>
+        <article class="card"><div class="icon">W</div><h4>Warehouse Operations</h4><p>Put-away, bin management, cycle counting, and stock visibility for multi-channel inventory systems.</p></article>
+        <article class="card"><div class="icon">P</div><h4>Packing &amp; Dispatch</h4><p>Marketplace-compliant packing, labeling, and handover processes for courier and freight partners.</p></article>
+        <article class="card"><div class="icon">R</div><h4>Returns Processing</h4><p>Inspection, grading, restock routing, and exception handling for smoother reverse logistics.</p></article>
+        <article class="card"><div class="icon">S</div><h4>Marketplace Support</h4><p>Operational support for order flow, SLA adherence, and inventory synchronization across sales channels.</p></article>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="container stat-grid">
+        <div class="stat"><h3>250K+</h3><p>Units Processed Monthly</p></div>
+        <div class="stat"><h3>99.2%</h3><p>Dispatch Accuracy</p></div>
+        <div class="stat"><h3>48h</h3><p>Standard Export Turnaround</p></div>
+        <div class="stat"><h3>24/6</h3><p>Operational Coverage</p></div>
+      </div>
+    </section>
+
+    <section id="contact" class="container contact">
+      <h3 class="section-title">Business Coordination</h3>
+      <p>For manufacturing programs, export schedules, warehouse partnerships, and marketplace operations support, connect with our coordination team.</p>
+      <a class="btn btn-primary" href="mailto:operations@kinseyknitt.example">operations@kinseyknitt.example</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>KINSEY KNITT INTERNATIONAL</strong><br />
+      Garment Manufacturers &amp; Exporters · Ecommerce Warehouse &amp; Marketplace Operations
+    </div>
+  </footer>
+</body>
+</html>
